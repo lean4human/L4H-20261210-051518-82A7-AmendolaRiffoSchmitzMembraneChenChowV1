@@ -24,6 +24,30 @@
           "value": "该猜想询问印刷版洗牌方程是否足以刻画分片双线性膜的实数截断签名。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is an input index with idempotence and an output index fixed to one. Both orders of the unit case are present. Closed grid seams and equal simplex coordinates are accommodated by the integral.",
+        "correspondence": {
+          "conclusion": "There is a single piecewise biaffine membrane on some finite uniform rectangular grid with positive axis counts, whose entire k-truncated signature equals the given real array.",
+          "correspondence": "The paper’s one-based slots and alphabet are translated into Fin types by subtraction of one. Block inversion lies in printedRhs, and each native integral pairs row i with column tau(i).",
+          "definitions": "Definition 1.1 supplies native mixed partials on two ordered simplices, and the piecewise bilinear membrane uses the closed uniform grid from Section 4 on page 20.",
+          "hypotheses": "For all d at least two and natural k, every ordered word-permutation pair with total degree at most k satisfies the printed shuffle equation over the reals, including the neutral input cases.",
+          "reviewer": "site-review-k4UMr0LgA2ww_SgUY-7nWcVOIkfRNIkjlshFRPulEgk",
+          "scope": "The registered proposition is the v1 printed realization question. The two signature-variety conjectures and the archive’s corrected-shuffle question have independent scopes.",
+          "source_statement": "Conjecture 6.10 of arXiv:2610.16724v1, printed and PDF page 32, when the two-parameter shuffle is read literally as printed in Definition 2.6 and Theorem 2.10."
+        },
+        "dependencies": "Target.lean imports Mathlib. Finite permutations, finite sums, ambient derivatives and product Lebesgue integration express the source definitions. The disproof dependency is pinned only in Solution.lean.",
+        "domains": "Natural dimension and cutoff, real coefficients, finite word and permutation indices, and real square membranes represented by restrictions of ambient functions.",
+        "evidence": {
+          "audit_sha256": "133345a5a36ca00625fd7d06d876bcf1315c3196e8c5fdc07704de353cd447ea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "414b225fd613ad8c40c203e4a05b7866603020c8aaab0ea1ffffa3ae84fc1baa"
+        },
+        "nonvacuity": "An array with unit one and all positive coordinates zero satisfies the hypotheses and is realized by the zero membrane. A distinct normalized array at dimension two and cutoff four witnesses failure of universal realization upstream.",
+        "preparer": "site-publication-df092ba391f9490a8518df26364e444ac394cfb1",
+        "reviewer": "site-review-k4UMr0LgA2ww_SgUY-7nWcVOIkfRNIkjlshFRPulEgk",
+        "source_sha256": "79e1dc22ab1e0ba85798ef352a5ecd0e3e6067cbdf53f288eccc4d02aef601b1",
+        "target_digest": "d395231dd6ebfdfbe269b07fc2c37edad0bad00276a64b464da0fbf7a153e80b"
+      },
       "source": {
         "authors": [
           "Carlos Améndola",
@@ -36,7 +60,7 @@
         "revision": "df092ba391f9490a8518df26364e444ac394cfb1",
         "sha256": "79e1dc22ab1e0ba85798ef352a5ecd0e3e6067cbdf53f288eccc4d02aef601b1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d395231dd6ebfdfbe269b07fc2c37edad0bad00276a64b464da0fbf7a153e80b"
     }
   }

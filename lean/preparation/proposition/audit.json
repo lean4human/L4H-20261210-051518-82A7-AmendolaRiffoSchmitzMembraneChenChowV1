@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At l equal to zero, both the word type and the permutation type have a single value. At k equal to zero, the array still has this coordinate.",
+      "clause": "array-domain",
+      "conclusion": "The dependent array includes an independent coordinate for each word and each rank at every retained degree, as in the direct sum of tensor spaces.",
+      "definitions": "Fin (k + 1) enumerates degrees, Fin l to Fin d enumerates words, and Equiv.Perm (Fin l) enumerates the rank permutations. Relabel each finite index by one.",
+      "dependencies": "The array and rank abbreviations use elementary Mathlib finite types. They do not use the fixed counterexample or any results about signatures.",
+      "hypotheses": "The real scalar field comes from Conjecture 6.10. The only domain restrictions are d at least two and the natural cutoff, with the shuffle hypothesis tested in separate clauses.",
+      "nonvacuity": "The degree and letter sets are finite and have the required sizes. Arrays such as the degree-zero value one with all positive entries zero exist for each permitted pair d and k.",
+      "quantifiers": "The target universally quantifies natural d and k, then every real array on all degrees zero through k. The source fixes d at least two from Section 3 onward.",
+      "scope_and_credit": "The real domain and basis are those of the three authors in v1. Section 4 uses a complex field for algebraic varieties, with a separate scope from Conjecture 6.10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality in the degree bound is allowed, with both lengths zero also allowed. An ordered pair whose total exceeds k is outside the hypothesis and has no required coordinate.",
+      "clause": "truncated-ordered-equations",
+      "conclusion": "Every pair imposes the equality of its two-coordinate product with the corresponding printed shuffle evaluation. This is the antecedent of the target implication.",
+      "definitions": "Printed uses s at both input indices and printedRhs at the same typed words and ranks. The Fin values in the length sum are added as natural numbers.",
+      "dependencies": "The input degree Fin type and the explicit Nat bound supply both arguments of Printed and construct the total degree slot used by printedRhs.",
+      "hypotheses": "The hypotheses quantify over every ordered basis pair with m + n at most k. Bilinearity explains why basis pairs suffice for the truncated shuffle identities.",
+      "nonvacuity": "There are always unit cases, and positive pairs occur from k equal to two onward. The array from the zero membrane, with unit entry one, satisfies the equations at every cutoff.",
+      "quantifiers": "The Lean quantifiers independently range over m, n, u, v, alpha and beta. A proof of the degree sum bound restricts which pairs must satisfy an equation.",
+      "scope_and_credit": "The indexing follows Theorem 2.10 and the displayed degree cutoff in Section 4. It does not replace the full truncated array with a highest-degree projection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The neutral rules are used at zero length. Positive blocks of size one have only the identity rank, and a three-cycle can distinguish a block permutation from its inverse.",
+      "clause": "positive-shuffle",
+      "conclusion": "The reindexed word uses Fin.append followed by precomposition with pi inverse. The rank is lambda composed with the inverse shifted block permutation and pi inverse.",
+      "definitions": "The shifted concatenation becomes blockRank. Equiv.trans composes left to right, so the displayed Lean body evaluates the rank by pi inverse, block inverse, then lambda.",
+      "dependencies": "The finite sum depends on the filtered shuffle product and the inverse argument (MembraneChenChow.blockRank α β).symm at Target lines 35–36.",
+      "hypotheses": "Both word lengths in the displayed sum are positive. Lean filters each permutation by increasing images on each original block, then selects the positive branch in printedRhs.",
+      "nonvacuity": "The identity permutation lies in every shuffle set, so each positive-degree double sum has terms. Distinct shuffle pairs contributing the same coordinate remain separate terms.",
+      "quantifiers": "Each nonempty input pair sums over two independently chosen (m,n)-shuffles. The two rank variables are ordered, and coinciding outputs still contribute with multiplicity.",
+      "scope_and_credit": "The inverse block rank is printed in Definition 2.6 of this version. The pinned TrureTuring refutation uses its difference from the native identity, and its scope is the v1 printed claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Over the reals a_e is zero or one. If it is zero, all other coordinates are zero by the unit equation. At k equal to zero only idempotence remains.",
+      "clause": "empty-input",
+      "conclusion": "With two empty inputs the equation is a_e squared equals a_e, because returning the other coordinate returns a_e in either order.",
+      "definitions": "The unique zero-length word and permutation form e. The first branch of printedRhs returns the second coordinate and the second branch returns the first.",
+      "dependencies": "printedRhs tests the natural degree values before constructing the double sum. The separate signature definition sets its output unit to one.",
+      "hypotheses": "Neither frozen text nor Lean imposes a_e = 1 on the input. The printed unit identities require a_e a_x = a_x and a_x a_e = a_x for the admissible coordinates.",
+      "nonvacuity": "Both zero and one are admissible in degree zero under the literal equations. The pinned disproof uses a witness with a_e equal to one, so it also addresses that normalization.",
+      "quantifiers": "For every other admissible input, both ordered pairings with the empty index are admitted. Taking both inputs empty also gives one instance of Printed.",
+      "scope_and_credit": "Definition 2.6 specifies the unit as an operation on the basis. Definition 1.1 and the character discussion fix the value one for actual signatures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One subdivision on either axis is allowed, and zero subdivisions are excluded. Cell boundaries are included, which enforces compatible values where cells meet.",
+      "clause": "piecewise-bilinear-grid",
+      "conclusion": "The same function X realizes the cell restrictions on the entire square. Per-component coefficients may vary among cells and must give the same values of X on shared edges.",
+      "definitions": "The closedStrip endpoints are i/m and (i+1)/m using zero-based cell indices. Each component on a cell has the form a + b*s + e*t + f*s*t.",
+      "dependencies": "An ambient real function restricts to the square. Every square function admits an ambient extension, and grid or outside values of the mixed partial on null seams do not change the integral.",
+      "hypotheses": "The grid is finite and uniform separately along each axis, with both counts positive. Biaffinity is required throughout every closed cell.",
+      "nonvacuity": "The constant zero membrane and the membrane with one component equal to s*t satisfy the grid condition on a one-by-one grid, so the class is nonempty.",
+      "quantifiers": "One witness membrane is chosen for each input array. A single pair of positive grid counts then works for all closed cells and all output components.",
+      "scope_and_credit": "The real closed rectangular grid is the order-(m,n) definition on page 20. No prescribed grid size or complex algebraic closure enters this realization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties in either simplex and grid seams are permitted in the domain. Seam and square-boundary evaluations pull back to null sets under the paired coordinate projections.",
+      "clause": "native-integral",
+      "conclusion": "The Lean set integral over two weakly ordered simplices in product Lebesgue measure is the real coordinate in Definition 1.1, with the same order of partial derivatives.",
+      "definitions": "The simplex is the unit cube intersected with Monotone coordinate vectors. The integrand pairs s_i with t_{tau(i)} and takes the product of native partial derivatives.",
+      "dependencies": "The slice uses mixed at Target lines 61–63, cube and simplex at 68–72, and coordinate at 74–76. Ambient extension affects only a null set of evaluated points.",
+      "hypotheses": "The membrane is biaffine on a finite positive grid, so the native mixed partial is constant on each open cell and has a bounded measurable representative on the square.",
+      "nonvacuity": "For degree one the simplex product is the unit square. With the component X(s,t) equal to s*t, the degree-one coordinate for that component is one.",
+      "quantifiers": "For every nonempty word and rank of a retained degree, the integral uses one row slot for each letter and one column slot selected by the rank permutation.",
+      "scope_and_credit": "The integral is the full membrane signature of Definition 1.1. All rank permutations are retained, as required by the authors before defining the id-signature.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cutoff zero all other slots disappear. An input with only a_e equal to zero passes idempotence yet differs from the signature of every membrane.",
+      "clause": "signature-unit",
+      "conclusion": "Equality of the complete arrays requires the input and output to agree at this coordinate as well. In particular, a realized input has a_e equal to one.",
+      "definitions": "The signature has an explicit zero-degree branch returning the real value one. The other branch delegates to the simplex integral of the mixed derivative.",
+      "dependencies": "This branch depends only on l.val and the numeral one in the reals. It implements the degree-zero convention after Definition 1.1 equation (1).",
+      "hypotheses": "The normalization applies to the output of every witness membrane at every cutoff. The input unit is governed by its printed equations.",
+      "nonvacuity": "A degree-zero array with coordinate one is attained by any eligible membrane. The known cutoff-four disproof uses unit one and does not rely on the zero-array case.",
+      "quantifiers": "Each X determines exactly one degree-zero coordinate because the empty word and its rank are unique. Every retained positive slot is evaluated separately.",
+      "scope_and_credit": "The output unit belongs to the authors’ definition of signature. The question stated in the frozen README uses the literal printed equations on input arrays.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes low cutoffs and grids of any positive size. The source supplies no prescribed order for the realizing membrane.",
+      "clause": "exact-realization",
+      "conclusion": "The conjectural consequence is exact equality of all truncated coordinates, including degree zero, with the signature of the same witness.",
+      "definitions": "Realizes combines existence of an eligible piecewise bilinear membrane with equality of its signature and the full input dependent array.",
+      "dependencies": "The target composes Printed, PiecewiseBilinear and signature through Realizes. The TrureTuring declaration imports separately and discharges the closed negation.",
+      "hypotheses": "The direction of the implication takes the printed equations as input. The witness may depend on the dimension, cutoff and entire array.",
+      "nonvacuity": "Actual realizations exist for some arrays, for example the signature of the constant zero membrane. The pinned normalized witness at d = 2 and k = 4 tests universal sufficiency.",
+      "quantifiers": "For every natural cutoff and dimension at least two, each real array satisfying Printed is asserted to admit some single membrane X.",
+      "scope_and_credit": "Améndola, Riffo and Schmitz pose the claim in v1. Theorem 5.8 concerns generic complex data at level two, and the fixed TrureTuring result refutes the v1 printed implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "414b225fd613ad8c40c203e4a05b7866603020c8aaab0ea1ffffa3ae84fc1baa",
+  "repository": "lean4human/L4H-20261210-051518-82A7-AmendolaRiffoSchmitzMembraneChenChowV1",
+  "reviewer_operation": "site-review-k4UMr0LgA2ww_SgUY-7nWcVOIkfRNIkjlshFRPulEgk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Target account for the complete printed Conjecture 6.10 implication on page 32. Section 3 fixes the dimension bound, Section 4 bounds the total input degree and specifies the membrane grid, and Definitions 1.1 and 2.6 with Theorem 2.10 supply the signature and printed equations. The input unit equations and the signature unit are tracked separately. Both languages preserve the same index set, rank compositions, two simplices and exact array equality. The stated scope is the printed v1 formula, and the separate normalized upstream witness addresses that same implication.",
+  "source_digest": "79e1dc22ab1e0ba85798ef352a5ecd0e3e6067cbdf53f288eccc4d02aef601b1",
+  "target_id": "proposition"
+}
