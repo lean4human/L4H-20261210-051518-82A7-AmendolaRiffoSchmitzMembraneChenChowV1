@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 2$ and $k\\ge 0$ be integers. Consider a real array $a_{w,\\tau}$ indexed by every word $w$ of length $\\ell\\le k$ on $\\{1,\\ldots,d\\}$ and every permutation $\\tau\\in\\Sigma_\\ell$. Write $e$ for the empty word paired with its unique permutation.",
+      "id": "array-domain",
+      "lean_fragment": "abbrev MembraneChenChow.Rank (l : ℕ) := Equiv.Perm (Fin l)\nabbrev MembraneChenChow.Word (d l : ℕ) := Fin l → Fin d\nabbrev MembraneChenChow.Array (R : Type) (d k : ℕ) :=\n  (l : Fin (k + 1)) → MembraneChenChow.Word d l → MembraneChenChow.Rank l → R",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Integers $d\\ge 2$ and $k\\ge 0$. The array is real. Require the printed shuffle identities for every ordered pair with total length at most $k$, including pairs involving the empty word.",
+      "id": "truncated-ordered-equations",
+      "lean_fragment": "def MembraneChenChow.Printed {R : Type} [Semiring R] {d k : ℕ}\n    (s : MembraneChenChow.Array R d k) : Prop :=\n  ∀ (m n : Fin (k + 1)) (h : m.val + n.val ≤ k)\n    (u : MembraneChenChow.Word d m) (v : MembraneChenChow.Word d n)\n    (α : MembraneChenChow.Rank m) (β : MembraneChenChow.Rank n),\n    s m u α * s n v β = MembraneChenChow.printedRhs s m n h u v α β",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume the two-parameter shuffle identities as printed in Definition 2.6 and Theorem 2.10 of arXiv:2610.16724v1. For every ordered pair $(u,\\alpha),(v,\\beta)$ of positive lengths $m,n$ with $m+n\\le k$, require\n$$\na_{u,\\alpha}a_{v,\\beta}\n=\\sum_{\\pi,\\lambda\\in\\operatorname{Sh}(m,n)}\na_{(uv)\\circ\\pi^{-1},\\,\\lambda\\circ(\\alpha\\triangleright\\beta)^{-1}\\circ\\pi^{-1}}.\n$$",
+      "id": "positive-shuffle",
+      "lean_fragment": "def MembraneChenChow.blockRank {m n : ℕ}\n    (α : MembraneChenChow.Rank m) (β : MembraneChenChow.Rank n) :\n    MembraneChenChow.Rank (m + n) :=\n  finSumFinEquiv.permCongr (α.sumCongr β)\n\ndef MembraneChenChow.shuffles (m n : ℕ) : Finset (MembraneChenChow.Rank (m + n)) :=\n  Finset.univ.filter fun π =>\n    (∀ i j : Fin m, i < j → π (Fin.castAdd n i) < π (Fin.castAdd n j)) ∧\n      (∀ i j : Fin n, i < j → π (Fin.natAdd m i) < π (Fin.natAdd m j))\n\ndef MembraneChenChow.shuffleSum {R : Type} [AddCommMonoid R] {d m n : ℕ}\n    (s : MembraneChenChow.Word d (m + n) → MembraneChenChow.Rank (m + n) → R)\n    (u : MembraneChenChow.Word d m) (v : MembraneChenChow.Word d n)\n    (b : MembraneChenChow.Rank (m + n)) : R :=\n  ∑ p ∈ (MembraneChenChow.shuffles m n).product (MembraneChenChow.shuffles m n),\n    s (Fin.append u v ∘ p.1.symm) ((p.1.symm.trans b).trans p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $uv$ is the concatenated word viewed as a function of positions, $\\alpha\\triangleright\\beta$ acts by $\\alpha$ and $\\beta$ on the first and second blocks, and each shuffle preserves the order within both blocks. When either input is $e$, the right-hand side is the coordinate indexed by the other input. In particular $a_e^2=a_e$.",
+      "id": "empty-input",
+      "lean_fragment": "def MembraneChenChow.printedRhs {R : Type} [AddCommMonoid R] {d k : ℕ}\n    (s : MembraneChenChow.Array R d k) (m n : Fin (k + 1)) (h : m.val + n.val ≤ k)\n    (u : MembraneChenChow.Word d m) (v : MembraneChenChow.Word d n)\n    (α : MembraneChenChow.Rank m) (β : MembraneChenChow.Rank n) : R :=\n  if m.val = 0 then s n v β\n  else if n.val = 0 then s m u α\n  else MembraneChenChow.shuffleSum (s ⟨m.val + n.val, Nat.lt_succ_of_le h⟩)\n    u v (MembraneChenChow.blockRank α β).symm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a membrane $X:[0,1]^2\\to\\mathbb R^d$ that is biaffine on each closed rectangle of some finite uniform rectangular grid, and whose $k$-truncated signature equals $a$? The grid has a positive number of subdivisions on each axis.",
+      "id": "piecewise-bilinear-grid",
+      "lean_fragment": "def MembraneChenChow.PiecewiseBilinear {d : ℕ} (X : MembraneChenChow.Membrane d) : Prop :=\n  ∃ (m n : ℕ), 0 < m ∧ 0 < n ∧\n    ∀ (i : Fin m) (j : Fin n) (c : Fin d), ∃ (a b e f : ℝ),\n      ∀ s ∈ MembraneChenChow.closedStrip m i, ∀ t ∈ MembraneChenChow.closedStrip n j,\n        X s t c = a + b * s + e * t + f * s * t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\int_{\\Delta_\\ell\\times\\Delta_\\ell}\n\\prod_{i=1}^{\\ell}(\\partial_s\\partial_t X_{w_i})(s_i,t_{\\tau(i)})\\,\nd\\mathbf s\\,d\\mathbf t,\n\\qquad\n\\Delta_\\ell=\\{z\\in[0,1]^\\ell\\mid z_1\\le\\cdots\\le z_\\ell\\}.",
+      "id": "native-integral",
+      "lean_fragment": "noncomputable def MembraneChenChow.integrand {d l : ℕ}\n    (f : Fin d → MembraneChenChow.Plane → ℝ) (w : MembraneChenChow.Word d l)\n    (τ : MembraneChenChow.Rank l) (z : MembraneChenChow.Axes l) : ℝ :=\n  ∏ i : Fin l, f (w i) (MembraneChenChow.coordinate i (τ i) z)\n\nnoncomputable def MembraneChenChow.simplexIntegral {d l : ℕ}\n    (f : Fin d → MembraneChenChow.Plane → ℝ) (w : MembraneChenChow.Word d l)\n    (τ : MembraneChenChow.Rank l) : ℝ :=\n  ∫ z in MembraneChenChow.simplex l ×ˢ MembraneChenChow.simplex l,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The signature has coordinate $1$ at $e$, and at every nonempty $(w,\\tau)$ its coordinate is",
+      "id": "signature-unit",
+      "lean_fragment": "noncomputable def MembraneChenChow.signature {d k : ℕ} (X : MembraneChenChow.Membrane d) :\n    MembraneChenChow.Array ℝ d k := fun l w τ =>\n  if l.val = 0 then 1 else MembraneChenChow.simplexIntegral (MembraneChenChow.mixed X) w τ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there exist a membrane $X:[0,1]^2\\to\\mathbb R^d$ that is biaffine on each closed rectangle of some finite uniform rectangular grid, and whose $k$-truncated signature equals $a$?",
+      "id": "exact-realization",
+      "lean_fragment": "def MembraneChenChow.Realizes {d k : ℕ} (s : MembraneChenChow.Array ℝ d k) : Prop :=\n  ∃ X : MembraneChenChow.Membrane d,\n    MembraneChenChow.PiecewiseBilinear X ∧ MembraneChenChow.signature X = s\n\n/-- Conjecture 6.10 for the shuffle identity printed in arXiv:2610.16724v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d k : ℕ), 2 ≤ d → ∀ s : MembraneChenChow.Array ℝ d k,\n    MembraneChenChow.Printed s → MembraneChenChow.Realizes s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-df092ba391f9490a8518df26364e444ac394cfb1",
+  "reading": {
+    "en": {
+      "contribution": "The formal target records the literal v1 equation with its inverse block rank and the unit cases, and uses the full native mixed-partial signature for exact realization.",
+      "credit": "Carlos Améndola, Gabriel Riffo and Leonard Schmitz posed Conjecture 6.10 in arXiv:2610.16724v1. The separate pinned TrureTuring declaration gives a normalized disproof at dimension two and cutoff four.",
+      "motivation": "Conjecture 6.10 asks for exact real realizability from the truncated equations. Theorem 5.8 motivates it through generic normalized complex data in a level-two Zariski-closed image.",
+      "statement": "Let $d\\ge 2$ and $k\\ge 0$ be integers. Consider a real array $a_{w,\\tau}$ indexed by every word $w$ of length $\\ell\\le k$ on $\\{1,\\ldots,d\\}$ and every permutation $\\tau\\in\\Sigma_\\ell$. Write $e$ for the empty word paired with its unique permutation.\n\nAssume the two-parameter shuffle identities as printed in Definition 2.6 and Theorem 2.10 of arXiv:2610.16724v1. For every ordered pair $(u,\\alpha),(v,\\beta)$ of positive lengths $m,n$ with $m+n\\le k$, require\n$$\na_{u,\\alpha}a_{v,\\beta}\n=\\sum_{\\pi,\\lambda\\in\\operatorname{Sh}(m,n)}\na_{(uv)\\circ\\pi^{-1},\\,\\lambda\\circ(\\alpha\\triangleright\\beta)^{-1}\\circ\\pi^{-1}}.\n$$\nHere $uv$ is the concatenated word viewed as a function of positions, $\\alpha\\triangleright\\beta$ acts by $\\alpha$ and $\\beta$ on the first and second blocks, and each shuffle preserves the order within both blocks. When either input is $e$, the right-hand side is the coordinate indexed by the other input. In particular $a_e^2=a_e$.\n\nMust there exist a membrane $X:[0,1]^2\\to\\mathbb R^d$ that is biaffine on each closed rectangle of some finite uniform rectangular grid, and whose $k$-truncated signature equals $a$? The grid has a positive number of subdivisions on each axis. The signature has coordinate $1$ at $e$, and at every nonempty $(w,\\tau)$ its coordinate is\n$$\n\\int_{\\Delta_\\ell\\times\\Delta_\\ell}\n\\prod_{i=1}^{\\ell}(\\partial_s\\partial_t X_{w_i})(s_i,t_{\\tau(i)})\\,\nd\\mathbf s\\,d\\mathbf t,\n\\qquad\n\\Delta_\\ell=\\{z\\in[0,1]^\\ell\\mid z_1\\le\\cdots\\le z_\\ell\\}.\n$$",
+      "title": "The Chen–Chow conjecture for membranes as printed in arXiv v1"
+    },
+    "zh": {
+      "contribution": "形式化目标保留 v1 印刷公式中的块置换逆和空词情形，并以原生混合偏导积分定义完整截断签名，要求逐坐标精确相等。",
+      "credit": "Carlos Améndola、Gabriel Riffo 和 Leonard Schmitz 在 arXiv:2610.16724v1 提出猜想 6.10。另引 TrureTuring 固定声明，其归一化反例取维数二、截断阶四。",
+      "motivation": "猜想 6.10 询问印刷版截断洗牌方程是否蕴含实数签名的精确实现。定理 5.8 对截断阶二的泛型归一化复数数据给出代数几何背景。",
+      "statement": "设 $d\\ge 2$ 和 $k\\ge 0$ 为整数。考虑实数数组 $a_{w,\\tau}$，其中 $w$ 遍历字母表 $\\{1,\\ldots,d\\}$ 上长度为 $\\ell\\le k$ 的词，$\\tau$ 遍历置换群 $\\Sigma_\\ell$。用 $e$ 表示空词与其唯一置换组成的指标。\n\n假设该数组满足 arXiv:2610.16724v1 中定义 2.6 和定理 2.10 按印刷公式给出的双参数洗牌恒等式。对每个长度分别为 $m,n$ 的有序非空指标对 $(u,\\alpha),(v,\\beta)$，只要 $m+n\\le k$，就要求\n$$\na_{u,\\alpha}a_{v,\\beta}\n=\\sum_{\\pi,\\lambda\\in\\operatorname{Sh}(m,n)}\na_{(uv)\\circ\\pi^{-1},\\,\\lambda\\circ(\\alpha\\triangleright\\beta)^{-1}\\circ\\pi^{-1}}.\n$$\n这里把拼接词 $uv$ 视为位置的函数，$\\alpha\\triangleright\\beta$ 在前后两块上分别按 $\\alpha$ 和 $\\beta$ 作用，每个洗牌置换都保持两块各自的内部顺序。若某个输入是 $e$，等式右侧取另一个输入对应的坐标。特别地，$a_e^2=a_e$。\n\n是否一定存在一个膜 $X:[0,1]^2\\to\\mathbb R^d$，在某个有限均匀矩形网格的每个闭矩形上都分别对两个变量仿射，且其 $k$ 截断签名等于 $a$？网格在两个坐标轴上都取正整数个等分。签名在 $e$ 处的坐标是 $1$，在每个非空指标 $(w,\\tau)$ 处的坐标是\n$$\n\\int_{\\Delta_\\ell\\times\\Delta_\\ell}\n\\prod_{i=1}^{\\ell}(\\partial_s\\partial_t X_{w_i})(s_i,t_{\\tau(i)})\\,\nd\\mathbf s\\,d\\mathbf t,\n\\qquad\n\\Delta_\\ell=\\{z\\in[0,1]^\\ell\\mid z_1\\le\\cdots\\le z_\\ell\\}.\n$$",
+      "title": "膜的 Chen–Chow 猜想（arXiv v1 印刷公式）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-051518-82A7-AmendolaRiffoSchmitzMembraneChenChowV1",
+  "review_scope": {
+    "boundary_cases": "Degree zero is an input index with idempotence and an output index fixed to one. Both orders of the unit case are present. Closed grid seams and equal simplex coordinates are accommodated by the integral.",
+    "correspondence": {
+      "conclusion": "There is a single piecewise biaffine membrane on some finite uniform rectangular grid with positive axis counts, whose entire k-truncated signature equals the given real array.",
+      "correspondence": "The paper’s one-based slots and alphabet are translated into Fin types by subtraction of one. Block inversion lies in printedRhs, and each native integral pairs row i with column tau(i).",
+      "definitions": "Definition 1.1 supplies native mixed partials on two ordered simplices, and the piecewise bilinear membrane uses the closed uniform grid from Section 4 on page 20.",
+      "hypotheses": "For all d at least two and natural k, every ordered word-permutation pair with total degree at most k satisfies the printed shuffle equation over the reals, including the neutral input cases.",
+      "reviewer": "site-review-k4UMr0LgA2ww_SgUY-7nWcVOIkfRNIkjlshFRPulEgk",
+      "scope": "The registered proposition is the v1 printed realization question. The two signature-variety conjectures and the archive’s corrected-shuffle question have independent scopes.",
+      "source_statement": "Conjecture 6.10 of arXiv:2610.16724v1, printed and PDF page 32, when the two-parameter shuffle is read literally as printed in Definition 2.6 and Theorem 2.10."
+    },
+    "dependencies": "Target.lean imports Mathlib. Finite permutations, finite sums, ambient derivatives and product Lebesgue integration express the source definitions. The disproof dependency is pinned only in Solution.lean.",
+    "domains": "Natural dimension and cutoff, real coefficients, finite word and permutation indices, and real square membranes represented by restrictions of ambient functions.",
+    "nonvacuity": "An array with unit one and all positive coordinates zero satisfies the hypotheses and is realized by the zero membrane. A distinct normalized array at dimension two and cutoff four witnesses failure of universal realization upstream.",
+    "preparer": "site-publication-df092ba391f9490a8518df26364e444ac394cfb1",
+    "reviewer": "site-review-k4UMr0LgA2ww_SgUY-7nWcVOIkfRNIkjlshFRPulEgk",
+    "source_sha256": "79e1dc22ab1e0ba85798ef352a5ecd0e3e6067cbdf53f288eccc4d02aef601b1",
+    "target_digest": "d395231dd6ebfdfbe269b07fc2c37edad0bad00276a64b464da0fbf7a153e80b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Carlos Améndola",
+      "Gabriel Riffo",
+      "Leonard Schmitz"
+    ],
+    "locator": "§6, Conjecture 6.10, printed and PDF p. 32. See Definition 1.1 (p. 2), Definition 2.6 (p. 5), Theorem 2.10 (p. 6), the dimension convention at the start of §3 (p. 9), the truncation bound in §4 (p. 13), and the grid definition in §4 (p. 20).",
+    "path": "README.md",
+    "prior_credit": "Améndola, Riffo and Schmitz posed Conjecture 6.10 in arXiv v1. Their Theorem 5.8 places generic complex data in the Zariski-closed signature image at level two. The cited TrureTuring declaration refutes the v1 printed realization claim with a normalized real array at dimension two and level four.",
+    "revision": "df092ba391f9490a8518df26364e444ac394cfb1",
+    "sha256": "79e1dc22ab1e0ba85798ef352a5ecd0e3e6067cbdf53f288eccc4d02aef601b1"
+  },
+  "source_digest": "79e1dc22ab1e0ba85798ef352a5ecd0e3e6067cbdf53f288eccc4d02aef601b1",
+  "sources": {
+    "README.md": {
+      "sha256": "79e1dc22ab1e0ba85798ef352a5ecd0e3e6067cbdf53f288eccc4d02aef601b1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set\nopen scoped BigOperators\n\nabbrev MembraneChenChow.Rank (l : ℕ) := Equiv.Perm (Fin l)\nabbrev MembraneChenChow.Word (d l : ℕ) := Fin l → Fin d\nabbrev MembraneChenChow.Array (R : Type) (d k : ℕ) :=\n  (l : Fin (k + 1)) → MembraneChenChow.Word d l → MembraneChenChow.Rank l → R\n\ndef MembraneChenChow.blockRank {m n : ℕ}\n    (α : MembraneChenChow.Rank m) (β : MembraneChenChow.Rank n) :\n    MembraneChenChow.Rank (m + n) :=\n  finSumFinEquiv.permCongr (α.sumCongr β)\n\ndef MembraneChenChow.shuffles (m n : ℕ) : Finset (MembraneChenChow.Rank (m + n)) :=\n  Finset.univ.filter fun π =>\n    (∀ i j : Fin m, i < j → π (Fin.castAdd n i) < π (Fin.castAdd n j)) ∧\n      (∀ i j : Fin n, i < j → π (Fin.natAdd m i) < π (Fin.natAdd m j))\n\ndef MembraneChenChow.shuffleSum {R : Type} [AddCommMonoid R] {d m n : ℕ}\n    (s : MembraneChenChow.Word d (m + n) → MembraneChenChow.Rank (m + n) → R)\n    (u : MembraneChenChow.Word d m) (v : MembraneChenChow.Word d n)\n    (b : MembraneChenChow.Rank (m + n)) : R :=\n  ∑ p ∈ (MembraneChenChow.shuffles m n).product (MembraneChenChow.shuffles m n),\n    s (Fin.append u v ∘ p.1.symm) ((p.1.symm.trans b).trans p.2)\n\n/-- Definition 2.6 uses the inverse block permutation and the empty pair as the unit. -/\ndef MembraneChenChow.printedRhs {R : Type} [AddCommMonoid R] {d k : ℕ}\n    (s : MembraneChenChow.Array R d k) (m n : Fin (k + 1)) (h : m.val + n.val ≤ k)\n    (u : MembraneChenChow.Word d m) (v : MembraneChenChow.Word d n)\n    (α : MembraneChenChow.Rank m) (β : MembraneChenChow.Rank n) : R :=\n  if m.val = 0 then s n v β\n  else if n.val = 0 then s m u α\n  else MembraneChenChow.shuffleSum (s ⟨m.val + n.val, Nat.lt_succ_of_le h⟩)\n    u v (MembraneChenChow.blockRank α β).symm\n\ndef MembraneChenChow.Printed {R : Type} [Semiring R] {d k : ℕ}\n    (s : MembraneChenChow.Array R d k) : Prop :=\n  ∀ (m n : Fin (k + 1)) (h : m.val + n.val ≤ k)\n    (u : MembraneChenChow.Word d m) (v : MembraneChenChow.Word d n)\n    (α : MembraneChenChow.Rank m) (β : MembraneChenChow.Rank n),\n    s m u α * s n v β = MembraneChenChow.printedRhs s m n h u v α β\n\nabbrev MembraneChenChow.Plane := ℝ × ℝ\nabbrev MembraneChenChow.UnitInterval : Set ℝ := Icc 0 1\nabbrev MembraneChenChow.Membrane (d : ℕ) := ℝ → ℝ → Fin d → ℝ\n\nnoncomputable def MembraneChenChow.gridPoint (m i : ℕ) : ℝ := (i : ℝ) / m\n\nnoncomputable def MembraneChenChow.closedStrip (m : ℕ) (i : Fin m) : Set ℝ :=\n  Icc (MembraneChenChow.gridPoint m i.val) (MembraneChenChow.gridPoint m (i.val + 1))\n\n/-- The ambient function represents a membrane by its restriction to the unit square. -/\ndef MembraneChenChow.PiecewiseBilinear {d : ℕ} (X : MembraneChenChow.Membrane d) : Prop :=\n  ∃ (m n : ℕ), 0 < m ∧ 0 < n ∧\n    ∀ (i : Fin m) (j : Fin n) (c : Fin d), ∃ (a b e f : ℝ),\n      ∀ s ∈ MembraneChenChow.closedStrip m i, ∀ t ∈ MembraneChenChow.closedStrip n j,\n        X s t c = a + b * s + e * t + f * s * t\n\nnoncomputable def MembraneChenChow.mixed {d : ℕ}\n    (X : MembraneChenChow.Membrane d) (c : Fin d) (z : MembraneChenChow.Plane) : ℝ :=\n  deriv (fun s => deriv (fun t => X s t c) z.2) z.1\n\nabbrev MembraneChenChow.Axis (l : ℕ) := Fin l → ℝ\nabbrev MembraneChenChow.Axes (l : ℕ) := MembraneChenChow.Axis l × MembraneChenChow.Axis l\n\ndef MembraneChenChow.cube (l : ℕ) : Set (MembraneChenChow.Axis l) :=\n  Set.pi Set.univ fun _ => MembraneChenChow.UnitInterval\n\ndef MembraneChenChow.simplex (l : ℕ) : Set (MembraneChenChow.Axis l) :=\n  MembraneChenChow.cube l ∩ {x | Monotone x}\n\ndef MembraneChenChow.coordinate {l : ℕ} (i j : Fin l) (z : MembraneChenChow.Axes l) :\n    MembraneChenChow.Plane :=\n  (z.1 i, z.2 j)\n\nnoncomputable def MembraneChenChow.integrand {d l : ℕ}\n    (f : Fin d → MembraneChenChow.Plane → ℝ) (w : MembraneChenChow.Word d l)\n    (τ : MembraneChenChow.Rank l) (z : MembraneChenChow.Axes l) : ℝ :=\n  ∏ i : Fin l, f (w i) (MembraneChenChow.coordinate i (τ i) z)\n\nnoncomputable def MembraneChenChow.simplexIntegral {d l : ℕ}\n    (f : Fin d → MembraneChenChow.Plane → ℝ) (w : MembraneChenChow.Word d l)\n    (τ : MembraneChenChow.Rank l) : ℝ :=\n  ∫ z in MembraneChenChow.simplex l ×ˢ MembraneChenChow.simplex l,\n    MembraneChenChow.integrand f w τ z\n\nnoncomputable def MembraneChenChow.signature {d k : ℕ} (X : MembraneChenChow.Membrane d) :\n    MembraneChenChow.Array ℝ d k := fun l w τ =>\n  if l.val = 0 then 1 else MembraneChenChow.simplexIntegral (MembraneChenChow.mixed X) w τ\n\ndef MembraneChenChow.Realizes {d k : ℕ} (s : MembraneChenChow.Array ℝ d k) : Prop :=\n  ∃ X : MembraneChenChow.Membrane d,\n    MembraneChenChow.PiecewiseBilinear X ∧ MembraneChenChow.signature X = s\n\n/-- Conjecture 6.10 for the shuffle identity printed in arXiv:2610.16724v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d k : ℕ), 2 ≤ d → ∀ s : MembraneChenChow.Array ℝ d k,\n    MembraneChenChow.Printed s → MembraneChenChow.Realizes s\n",
+    "state": "preparing",
+    "target_digest": "d395231dd6ebfdfbe269b07fc2c37edad0bad00276a64b464da0fbf7a153e80b"
+  },
+  "target_id": "proposition"
+}
