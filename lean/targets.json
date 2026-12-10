@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-051518-82A7-AmendolaRiffoSchmitzMembraneChenChowV1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d\\ge 2$ and $k\\ge 0$ be integers. Consider a real array $a_{w,\\tau}$ indexed by every word $w$ of length $\\ell\\le k$ on $\\{1,\\ldots,d\\}$ and every permutation $\\tau\\in\\Sigma_\\ell$. Write $e$ for the empty word paired with its unique permutation.\n\nAssume the two-parameter shuffle identities as printed in Definition 2.6 and Theorem 2.10 of arXiv:2610.16724v1. For every ordered pair $(u,\\alpha),(v,\\beta)$ of positive lengths $m,n$ with $m+n\\le k$, require\n$$\na_{u,\\alpha}a_{v,\\beta}\n=\\sum_{\\pi,\\lambda\\in\\operatorname{Sh}(m,n)}\na_{(uv)\\circ\\pi^{-1},\\,\\lambda\\circ(\\alpha\\triangleright\\beta)^{-1}\\circ\\pi^{-1}}.\n$$\nHere $uv$ is the concatenated word viewed as a function of positions, $\\alpha\\triangleright\\beta$ acts by $\\alpha$ and $\\beta$ on the first and second blocks, and each shuffle preserves the order within both blocks. When either input is $e$, the right-hand side is the coordinate indexed by the other input. In particular $a_e^2=a_e$.\n\nMust there exist a membrane $X:[0,1]^2\\to\\mathbb R^d$ that is biaffine on each closed rectangle of some finite uniform rectangular grid, and whose $k$-truncated signature equals $a$? The grid has a positive number of subdivisions on each axis. The signature has coordinate $1$ at $e$, and at every nonempty $(w,\\tau)$ its coordinate is\n$$\n\\int_{\\Delta_\\ell\\times\\Delta_\\ell}\n\\prod_{i=1}^{\\ell}(\\partial_s\\partial_t X_{w_i})(s_i,t_{\\tau(i)})\\,\nd\\mathbf s\\,d\\mathbf t,\n\\qquad\n\\Delta_\\ell=\\{z\\in[0,1]^\\ell\\mid z_1\\le\\cdots\\le z_\\ell\\}.\n$$",
+          "title": "The Chen–Chow conjecture for membranes as printed in arXiv v1",
+          "value": "The conjecture asks whether the printed shuffle equations suffice to characterize the real truncated signatures of piecewise bilinear membranes."
+        },
+        "zh": {
+          "statement": "设 $d\\ge 2$ 和 $k\\ge 0$ 为整数。考虑实数数组 $a_{w,\\tau}$，其中 $w$ 遍历字母表 $\\{1,\\ldots,d\\}$ 上长度为 $\\ell\\le k$ 的词，$\\tau$ 遍历置换群 $\\Sigma_\\ell$。用 $e$ 表示空词与其唯一置换组成的指标。\n\n假设该数组满足 arXiv:2610.16724v1 中定义 2.6 和定理 2.10 按印刷公式给出的双参数洗牌恒等式。对每个长度分别为 $m,n$ 的有序非空指标对 $(u,\\alpha),(v,\\beta)$，只要 $m+n\\le k$，就要求\n$$\na_{u,\\alpha}a_{v,\\beta}\n=\\sum_{\\pi,\\lambda\\in\\operatorname{Sh}(m,n)}\na_{(uv)\\circ\\pi^{-1},\\,\\lambda\\circ(\\alpha\\triangleright\\beta)^{-1}\\circ\\pi^{-1}}.\n$$\n这里把拼接词 $uv$ 视为位置的函数，$\\alpha\\triangleright\\beta$ 在前后两块上分别按 $\\alpha$ 和 $\\beta$ 作用，每个洗牌置换都保持两块各自的内部顺序。若某个输入是 $e$，等式右侧取另一个输入对应的坐标。特别地，$a_e^2=a_e$。\n\n是否一定存在一个膜 $X:[0,1]^2\\to\\mathbb R^d$，在某个有限均匀矩形网格的每个闭矩形上都分别对两个变量仿射，且其 $k$ 截断签名等于 $a$？网格在两个坐标轴上都取正整数个等分。签名在 $e$ 处的坐标是 $1$，在每个非空指标 $(w,\\tau)$ 处的坐标是\n$$\n\\int_{\\Delta_\\ell\\times\\Delta_\\ell}\n\\prod_{i=1}^{\\ell}(\\partial_s\\partial_t X_{w_i})(s_i,t_{\\tau(i)})\\,\nd\\mathbf s\\,d\\mathbf t,\n\\qquad\n\\Delta_\\ell=\\{z\\in[0,1]^\\ell\\mid z_1\\le\\cdots\\le z_\\ell\\}.\n$$",
+          "title": "膜的 Chen–Chow 猜想（arXiv v1 印刷公式）",
+          "value": "该猜想询问印刷版洗牌方程是否足以刻画分片双线性膜的实数截断签名。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Carlos Améndola",
+          "Gabriel Riffo",
+          "Leonard Schmitz"
+        ],
+        "locator": "§6, Conjecture 6.10, printed and PDF p. 32. See Definition 1.1 (p. 2), Definition 2.6 (p. 5), Theorem 2.10 (p. 6), the dimension convention at the start of §3 (p. 9), the truncation bound in §4 (p. 13), and the grid definition in §4 (p. 20).",
+        "path": "README.md",
+        "prior_credit": "Améndola, Riffo and Schmitz posed Conjecture 6.10 in arXiv v1. Their Theorem 5.8 places generic complex data in the Zariski-closed signature image at level two. The cited TrureTuring declaration refutes the v1 printed realization claim with a normalized real array at dimension two and level four.",
+        "revision": "df092ba391f9490a8518df26364e444ac394cfb1",
+        "sha256": "79e1dc22ab1e0ba85798ef352a5ecd0e3e6067cbdf53f288eccc4d02aef601b1"
+      },
+      "state": "preparing",
+      "target_digest": "d395231dd6ebfdfbe269b07fc2c37edad0bad00276a64b464da0fbf7a153e80b"
+    }
+  }
 }
